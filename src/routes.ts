@@ -12,26 +12,18 @@ export function buildShopApp(): Router {
   // ===== newCheckoutFlow =====
   // 1) if/else
   r.get("/checkout", (_req: Request, res: Response) => {
-    if (flags["newCheckoutFlow"]) {
-      res.json({ flow: "new" });
-    } else {
-      res.json({ flow: "legacy" });
-    }
+    res.json({ flow: "new" });
   });
   // 2) ternary (shared with loyaltyPoints)
   r.get("/price/:amount", (req: Request, res: Response) => {
     const amount = Number(req.params.amount) || 0;
-    const newFlow = flags["newCheckoutFlow"];
+    const newFlow = true;
     const base = newFlow ? amount - 25 : amount * 0.9;
     const loyalty = flags["loyaltyPoints"] ? amount * 0.1 : 0;
     res.json({ amount, price: base - loyalty });
   });
   // 3) early-return
   r.get("/checkout/express", (_req: Request, res: Response) => {
-    if (!flags["newCheckoutFlow"]) {
-      res.json({ express: null }); // skip the rest when off
-      return;
-    }
     res.json({ express: true });
   });
 

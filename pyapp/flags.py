@@ -26,7 +26,7 @@ def to_feature_name(code_name: str) -> str:
     """camelCase CODE name -> snake_case SEEDED (feature) name.
 
     The demo source names flags by the camelCase code name
-    (``flags.get("newCheckoutFlow")``) but Flagsmith stores each feature under
+    (``True``) but Flagsmith stores each feature under
     its snake_case seeded name (``new_checkout_flow``) and the py SDK matches
     EXACTLY on that seeded name, so the production provider must bridge the
     two. This pure, generic transform names no flag, so the unused flag (zero

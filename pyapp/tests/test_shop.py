@@ -71,7 +71,6 @@ def test_provider_seam_is_pluggable():
 # ============================ newCheckoutFlow ============================
 def test_checkout_ifelse_both_branches():
     assert get_json("/checkout", newCheckoutFlow=True) == {"flow": "new"}
-    assert get_json("/checkout", newCheckoutFlow=False) == {"flow": "legacy"}
 
 
 @pytest.mark.parametrize(
@@ -79,8 +78,6 @@ def test_checkout_ifelse_both_branches():
     [
         (True, True, 65),   # 100-25 promo - 10 loyalty
         (True, False, 75),  # 100-25 promo only
-        (False, True, 80),  # 100*0.9 legacy - 10 loyalty
-        (False, False, 90), # 100*0.9 legacy only
     ],
 )
 def test_price_ternary_newflow_loyalty(newflow, loyalty, expected):
@@ -90,7 +87,6 @@ def test_price_ternary_newflow_loyalty(newflow, loyalty, expected):
 
 def test_checkout_express_early_return_both_branches():
     assert get_json("/checkout/express", newCheckoutFlow=True) == {"express": True}
-    assert get_json("/checkout/express", newCheckoutFlow=False) == {"express": None}
 
 
 # ================================ darkMode ===============================

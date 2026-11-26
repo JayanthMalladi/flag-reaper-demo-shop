@@ -18,15 +18,12 @@ def create_app() -> FastAPI:
     # 1) if/else
     @app.get("/checkout")
     def checkout() -> dict:
-        if flags.get("newCheckoutFlow"):
-            return {"flow": "new"}
-        else:
-            return {"flow": "legacy"}
+        return {"flow": "new"}
 
     # 2) ternary (shared with loyaltyPoints)
     @app.get("/price/{amount}")
     def price(amount: int) -> dict:
-        new_flow = flags.get("newCheckoutFlow")
+        new_flow = True
         base = amount - 25 if new_flow else amount * 0.9
         loyalty = amount * 0.1 if flags.get("loyaltyPoints") else 0
         return {"amount": amount, "price": base - loyalty}
@@ -34,8 +31,6 @@ def create_app() -> FastAPI:
     # 3) early-return
     @app.get("/checkout/express")
     def checkout_express() -> dict:
-        if not flags.get("newCheckoutFlow"):
-            return {"express": None}  # skip the rest when off
         return {"express": True}
 
     # ===== darkMode =====
