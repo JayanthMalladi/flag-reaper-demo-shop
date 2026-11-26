@@ -42,17 +42,22 @@ def create_app() -> FastAPI:
     # 1) if/else
     @app.get("/theme")
     def theme() -> dict:
-        return {"theme": "dark"}
+        if flags.get("darkMode"):
+            return {"theme": "dark"}
+        else:
+            return {"theme": "light"}
 
     # 2) ternary
     @app.get("/theme/name")
     def theme_name() -> dict:
-        name = "dark-theme"
+        name = "dark-theme" if flags.get("darkMode") else "light-theme"
         return {"name": name}
 
     # 3) early-return
     @app.get("/theme/dark")
     def theme_dark() -> dict:
+        if not flags.get("darkMode"):
+            return {"palette": None}  # skip the rest when off
         return {"palette": "#0d1117"}
 
     # ===== legacyDiscountBanner =====
