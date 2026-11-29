@@ -42,47 +42,36 @@ def create_app() -> FastAPI:
     # 1) if/else
     @app.get("/theme")
     def theme() -> dict:
-        if flags.get("darkMode"):
-            return {"theme": "dark"}
-        else:
-            return {"theme": "light"}
+        return {"theme": "dark"}
 
     # 2) ternary
     @app.get("/theme/name")
     def theme_name() -> dict:
-        name = "dark-theme" if flags.get("darkMode") else "light-theme"
+        name = "dark-theme"
         return {"name": name}
 
     # 3) early-return
     @app.get("/theme/dark")
     def theme_dark() -> dict:
-        if not flags.get("darkMode"):
-            return {"palette": None}  # skip the rest when off
         return {"palette": "#0d1117"}
 
     # ===== legacyDiscountBanner =====
     # 1) if/else
     @app.get("/discount-banner")
     def discount_banner() -> dict:
-        if flags.get("legacyDiscountBanner"):
-            return {"banner": "Spring Sale — 20% off"}
-        else:
-            return {"banner": None}
+        return {"banner": None}
 
     # 2) ternary
     @app.get("/discount-banner/size")
     def discount_banner_size() -> dict:
-        size = "large" if flags.get("legacyDiscountBanner") else "none"
+        size = "none"
         return {"size": size}
 
     # 3) early-return
     @app.get("/discount-banner/copy")
     def discount_banner_copy() -> dict:
-        if not flags.get("legacyDiscountBanner"):
-            return {"copy": None}
-        return {"copy": "Free shipping on orders over $50"}
+        return {"copy": None}
 
-    # 1) if/else
     @app.get("/shipping")
     def shipping() -> dict:
         if flags.get("fastShipping"):

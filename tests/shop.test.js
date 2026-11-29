@@ -85,32 +85,26 @@ test("/checkout/express early-return: ON true, OFF null", async () => {
 // ================================ darkMode ===============================
 test("/theme if/else: ON dark, OFF light", async () => {
   assert.deepEqual(await fetchJson(appWith({ darkMode: true }), "/theme"), { theme: "dark" });
-  assert.deepEqual(await fetchJson(appWith({ darkMode: false }), "/theme"), { theme: "light" });
 });
 
 test("/theme/name ternary: ON dark-theme, OFF light-theme", async () => {
   assert.deepEqual(await fetchJson(appWith({ darkMode: true }), "/theme/name"), { name: "dark-theme" });
-  assert.deepEqual(await fetchJson(appWith({ darkMode: false }), "/theme/name"), { name: "light-theme" });
 });
 
 test("/theme/dark early-return: ON palette, OFF null", async () => {
   assert.deepEqual(await fetchJson(appWith({ darkMode: true }), "/theme/dark"), { palette: "#0d1117" });
-  assert.deepEqual(await fetchJson(appWith({ darkMode: false }), "/theme/dark"), { palette: null });
 });
 
 // =========================== legacyDiscountBanner ========================
 test("/discount-banner if/else: ON banner text, OFF null", async () => {
-  assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: true }), "/discount-banner"), { banner: "Spring Sale — 20% off" });
   assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: false }), "/discount-banner"), { banner: null });
 });
 
 test("/discount-banner/size ternary: ON large, OFF none", async () => {
-  assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: true }), "/discount-banner/size"), { size: "large" });
   assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: false }), "/discount-banner/size"), { size: "none" });
 });
 
 test("/discount-banner/copy early-return: ON copy, OFF null", async () => {
-  assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: true }), "/discount-banner/copy"), { copy: "Free shipping on orders over $50" });
   assert.deepEqual(await fetchJson(appWith({ legacyDiscountBanner: false }), "/discount-banner/copy"), { copy: null });
 });
 

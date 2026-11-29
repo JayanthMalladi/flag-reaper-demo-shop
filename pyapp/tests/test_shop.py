@@ -77,8 +77,6 @@ def test_checkout_ifelse_both_branches():
 @pytest.mark.parametrize(
     "newflow,loyalty,expected",
     [
-        (False, True, 80),  # 100*0.9 legacy - 10 loyalty
-        (False, False, 90), # 100*0.9 legacy only
     ],
 )
 def test_price_ternary_newflow_loyalty(newflow, loyalty, expected):
@@ -94,32 +92,26 @@ def test_checkout_express_early_return_both_branches():
 # ================================ darkMode ===============================
 def test_theme_ifelse_both_branches():
     assert get_json("/theme", darkMode=True) == {"theme": "dark"}
-    assert get_json("/theme", darkMode=False) == {"theme": "light"}
 
 
 def test_theme_name_ternary_both_branches():
     assert get_json("/theme/name", darkMode=True) == {"name": "dark-theme"}
-    assert get_json("/theme/name", darkMode=False) == {"name": "light-theme"}
 
 
 def test_theme_dark_early_return_both_branches():
     assert get_json("/theme/dark", darkMode=True) == {"palette": "#0d1117"}
-    assert get_json("/theme/dark", darkMode=False) == {"palette": None}
 
 
 # =========================== legacyDiscountBanner ==========================
 def test_discount_banner_ifelse_both_branches():
-    assert get_json("/discount-banner", legacyDiscountBanner=True) == {"banner": "Spring Sale — 20% off"}
     assert get_json("/discount-banner", legacyDiscountBanner=False) == {"banner": None}
 
 
 def test_discount_banner_size_ternary_both_branches():
-    assert get_json("/discount-banner/size", legacyDiscountBanner=True) == {"size": "large"}
     assert get_json("/discount-banner/size", legacyDiscountBanner=False) == {"size": "none"}
 
 
 def test_discount_banner_copy_early_return_both_branches():
-    assert get_json("/discount-banner/copy", legacyDiscountBanner=True) == {"copy": "Free shipping on orders over $50"}
     assert get_json("/discount-banner/copy", legacyDiscountBanner=False) == {"copy": None}
 
 

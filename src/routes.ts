@@ -38,47 +38,32 @@ export function buildShopApp(): Router {
   // ===== darkMode =====
   // 1) if/else
   r.get("/theme", (_req: Request, res: Response) => {
-    if (flags["darkMode"]) {
-      res.json({ theme: "dark" });
-    } else {
-      res.json({ theme: "light" });
-    }
+    res.json({ theme: "dark" });
   });
   // 2) ternary
   r.get("/theme/name", (_req: Request, res: Response) => {
-    const name = flags["darkMode"] ? "dark-theme" : "light-theme";
+    const name = "dark-theme";
     res.json({ name });
   });
   // 3) early-return
   r.get("/theme/dark", (_req: Request, res: Response) => {
-    if (!flags["darkMode"]) {
-      res.json({ palette: null }); // skip the rest when off
-      return;
-    }
     res.json({ palette: "#0d1117" });
   });
 
   // ===== legacyDiscountBanner =====
   // 1) if/else
   r.get("/discount-banner", (_req: Request, res: Response) => {
-    if (flags["legacyDiscountBanner"]) {
-      res.json({ banner: "Spring Sale — 20% off" });
-    } else {
-      res.json({ banner: null });
-    }
+    res.json({ banner: null });
   });
   // 2) ternary
   r.get("/discount-banner/size", (_req: Request, res: Response) => {
-    const size = flags["legacyDiscountBanner"] ? "large" : "none";
+    const size = "none";
     res.json({ size });
   });
   // 3) early-return
   r.get("/discount-banner/copy", (_req: Request, res: Response) => {
-    if (!flags["legacyDiscountBanner"]) {
-      res.json({ copy: null });
-      return;
-    }
-    res.json({ copy: "Free shipping on orders over $50" });
+    res.json({ copy: null });
+    return;
   });
 
   // ===== fastShipping =====
