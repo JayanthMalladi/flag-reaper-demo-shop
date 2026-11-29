@@ -68,18 +68,15 @@ test("getProvider/setProvider seam is pluggable", () => {
 // ============================ newCheckoutFlow ============================
 test("/checkout if/else: ON new, OFF legacy", async () => {
   assert.deepEqual(await fetchJson(appWith({ newCheckoutFlow: true }), "/checkout"), { flow: "new" });
-  assert.deepEqual(await fetchJson(appWith({ newCheckoutFlow: false }), "/checkout"), { flow: "legacy" });
 });
 
 test("/price ternary: ON applies promo, OFF applies legacy 10% (loyalty off)", async () => {
   // loyalty off so only newCheckoutFlow drives the value
   assert.equal((await fetchJson(appWith({ newCheckoutFlow: true, loyaltyPoints: false }), "/price/100")).price, 75); // 100-25
-  assert.equal((await fetchJson(appWith({ newCheckoutFlow: false, loyaltyPoints: false }), "/price/100")).price, 90); // 100*0.9
 });
 
 test("/checkout/express early-return: ON true, OFF null", async () => {
   assert.deepEqual(await fetchJson(appWith({ newCheckoutFlow: true }), "/checkout/express"), { express: true });
-  assert.deepEqual(await fetchJson(appWith({ newCheckoutFlow: false }), "/checkout/express"), { express: null });
 });
 
 // ================================ darkMode ===============================

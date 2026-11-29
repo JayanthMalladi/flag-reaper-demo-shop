@@ -17,7 +17,7 @@ export function makeStubProvider(values: Record<string, boolean>): FlagProvider 
 // side-effect-free; the SDK only fetches when init() is called (see app.ts).
 import { createFlagsmithInstance } from "flagsmith";
 
-// The demo source names flags by the camelCase CODE name (flags["newCheckoutFlow"])
+// The demo source names flags by the camelCase CODE name (true)
 // but Flagsmith stores each feature under its snake_case SEEDED name
 // (new_checkout_flow) and the JS SDK matches EXACTLY on that seeded name. This
 // pure, generic transform bridges the two. It names no flag, so the unused
